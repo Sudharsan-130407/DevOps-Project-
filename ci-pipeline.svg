@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 600" width="1150" height="600" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<title>The CI pipeline: every push and pull request, checked the same way</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0e7490"/></marker></defs>
+<rect width="1150" height="600" fill="#ffffff"/>
+<text x="30" y="34" font-size="20" font-weight="700" fill="#1e1b4b">The CI pipeline: every push and pull request, checked the same way</text>
+<text x="30" y="56" font-size="13" fill="#475569">A fresh runner gets the code, installs it exactly, lints and tests it. The result is a status check that the ruleset on main requires.</text>
+<rect x="30" y="230" width="170" height="100" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+<text x="115.0" y="268.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">git push</text>
+<text x="115.0" y="285.0" font-size="11.5" fill="#475569" text-anchor="middle">to main, or to any</text>
+<text x="115.0" y="300.0" font-size="11.5" fill="#475569" text-anchor="middle">pull request branch</text>
+<rect x="230" y="86" width="560" height="440" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="244" y="107" font-size="13" font-weight="600" fill="#475569">GitHub Actions: a fresh Ubuntu runner for each run</text>
+<rect x="260" y="120" width="270" height="48" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="395.0" y="140.5" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Get the code</text>
+<text x="395.0" y="157.5" font-size="11.5" fill="#475569" text-anchor="middle">actions/checkout@v7</text>
+<rect x="260" y="182" width="270" height="48" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="395.0" y="202.5" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Install Node.js 26</text>
+<text x="395.0" y="219.5" font-size="11.5" fill="#475569" text-anchor="middle">setup-node@v7, cache: npm</text>
+<polyline points="395,168 395,180" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="260" y="244" width="270" height="48" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="395.0" y="264.5" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">npm ci</text>
+<text x="395.0" y="281.5" font-size="11.5" fill="#475569" text-anchor="middle">exact versions from package-lock.json</text>
+<polyline points="395,230 395,242" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="260" y="306" width="270" height="48" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<text x="395.0" y="326.5" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Lint</text>
+<text x="395.0" y="343.5" font-size="11.5" fill="#475569" text-anchor="middle">npm run lint (ESLint)</text>
+<polyline points="395,292 395,304" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="260" y="368" width="270" height="48" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<text x="395.0" y="388.5" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Test, with coverage</text>
+<text x="395.0" y="405.5" font-size="11.5" fill="#475569" text-anchor="middle">npm run coverage (30 tests)</text>
+<polyline points="395,354 395,366" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="260" y="430" width="270" height="48" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="395.0" y="450.5" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Coverage table + artifact</text>
+<text x="395.0" y="467.5" font-size="11.5" fill="#475569" text-anchor="middle">summary page, lcov.info for 7 days</text>
+<polyline points="395,416 395,428" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<polyline points="200,280 256,280" fill="none" stroke="#0e7490" stroke-width="1.6" marker-end="url(#g)"/>
+<text x="228" y="272" font-size="12" fill="#0e7490" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">starts</text>
+<rect x="590" y="164" width="180" height="90" fill="#ecfeff"/><line x1="590" y1="164" x2="770" y2="164" stroke="#0e7490" stroke-width="2"/><line x1="590" y1="254" x2="770" y2="254" stroke="#0e7490" stroke-width="2"/>
+<text x="680.0" y="188.5" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Actions cache</text>
+<text x="680.0" y="205.5" font-size="11.5" fill="#475569" text-anchor="middle">npm's downloads</text>
+<text x="680.0" y="220.5" font-size="11.5" fill="#475569" text-anchor="middle">key: hash of the lock file</text>
+<text x="680.0" y="235.5" font-size="11.5" fill="#475569" text-anchor="middle">saved when the key is new</text>
+<polyline points="588,194 533,194" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<text x="560" y="186" font-size="12" fill="#475569" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">restore</text>
+<polyline points="533,218 588,218" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<text x="560" y="236" font-size="12" fill="#475569" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">save</text>
+<rect x="590" y="420" width="180" height="74" fill="#ecfeff"/><line x1="590" y1="420" x2="770" y2="420" stroke="#0e7490" stroke-width="2"/><line x1="590" y1="494" x2="770" y2="494" stroke="#0e7490" stroke-width="2"/>
+<text x="680.0" y="445.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Run summary page</text>
+<text x="680.0" y="462.0" font-size="11.5" fill="#475569" text-anchor="middle">coverage table</text>
+<text x="680.0" y="477.0" font-size="11.5" fill="#475569" text-anchor="middle">coverage-lcov artifact</text>
+<polyline points="531,454 588,454" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="250" y="492" width="186.8" height="20" rx="4" fill="#ffffff" stroke="#0e7490" stroke-width="1.3"/><text x="343.4" y="506" font-size="11" font-weight="700" fill="#0e7490" text-anchor="middle">permissions: contents: read</text>
+<rect x="452" y="492" width="135.60000000000002" height="20" rx="4" fill="#ffffff" stroke="#0e7490" stroke-width="1.3"/><text x="519.8" y="506" font-size="11" font-weight="700" fill="#0e7490" text-anchor="middle">timeout-minutes: 10</text>
+<rect x="840" y="150" width="270" height="84" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<text x="975.0" y="180.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Status check</text>
+<text x="975.0" y="197.0" font-size="11.5" fill="#475569" text-anchor="middle">&quot;Lint and test&quot;</text>
+<text x="975.0" y="212.0" font-size="11.5" fill="#475569" text-anchor="middle">a tick or a cross on the commit</text>
+<rect x="1060.4" y="140" width="55.599999999999994" height="20" rx="10" fill="#0e7490"/><text x="1088.2" y="154" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">result</text>
+<polyline points="790,300 818,300 818,192 838,192" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="840" y="290" width="270" height="84" rx="6" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+<text x="975.0" y="320.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Ruleset on main</text>
+<text x="975.0" y="337.0" font-size="11.5" fill="#475569" text-anchor="middle">requires &quot;Lint and test&quot;</text>
+<text x="975.0" y="352.0" font-size="11.5" fill="#475569" text-anchor="middle">(added in this task)</text>
+<polyline points="975,234 975,288" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="985" y="266" font-size="12" fill="#475569" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">required</text>
+<rect x="850" y="410" width="161.20000000000002" height="20" rx="4" fill="#ffffff" stroke="#b91c1c" stroke-width="1.3"/><text x="930.6" y="424" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">red: Merging is blocked</text>
+<rect x="850" y="440" width="148.4" height="20" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.3"/><text x="924.2" y="454" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">green: ready to merge</text>
+<text x="850" y="486" font-size="12" fill="#334155" text-anchor="start" font-weight="400">The check runs again on every new push</text>
+<text x="850" y="502" font-size="12" fill="#334155" text-anchor="start" font-weight="400">to the pull request.</text>
+<text x="30" y="584" font-size="12" fill="#64748b">EdVyro project pack. Fictional example for practice.</text>
+</svg>
