@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Continuous Integration Pipeline - EdVyro project pack</title>
+<style>
+:root{--ink:#20152b;--copy:#4f5869;--accent:#6d28d9;--soft:#f4effc;--line:#e4dcef}
+*{box-sizing:border-box}
+body{margin:0;background:#faf8fd;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{width:min(860px,calc(100% - 28px));margin:28px auto 56px}
+header{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+header svg{width:46px;height:46px;flex:none}
+header span{font-weight:800;color:#4c1d95;letter-spacing:.01em}
+article{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,42px)}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(1.9rem,5.5vw,2.8rem);line-height:1.08;margin:8px 0 12px;text-wrap:balance}
+h2{font-size:1.2rem;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+p,li,td{color:var(--copy)}
+strong{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chips span{padding:6px 11px;border-radius:999px;background:var(--soft);color:#4c1d95;font-weight:700;font-size:.85rem}
+.brief{background:var(--soft);border-radius:16px;padding:4px 20px;border-left:4px solid var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:38%;word-break:break-word}
+code{font:600 .86rem ui-monospace,Consolas,monospace;color:#3b0764}
+ol,ul{padding-left:22px} li{margin:6px 0}
+.checklist li::marker{content:"\2610  ";color:var(--accent)}
+.submit{border:2px solid var(--accent);border-radius:16px;padding:6px 20px}
+footer{margin-top:22px;font-size:.85rem;color:#6b7280}
+footer a,article a{color:var(--accent)}
+@media print{body{background:#fff}main{width:100%;margin:0}article{border:0;padding:0}h2{break-after:avoid}}
+</style></head>
+<body><main>
+<header><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="#1364d8" fill-rule="evenodd" d="M2.75 12a4.25 4.25 0 0 1 6.8-3.4a.75.75 0 1 0 .901-1.2A5.75 5.75 0 1 0 7 17.75c.784 0 1.464-.143 2.064-.435s1.079-.714 1.489-1.215c.66-.804 1.196-1.894 1.776-3.074l.339-.689a.755.755 0 0 0-.339-1.008a.745.745 0 0 0-1.003.337l-.366.743c-.584 1.183-1.027 2.082-1.567 2.74c-.307.375-.624.64-.986.817s-.81.284-1.407.284A4.25 4.25 0 0 1 2.75 12" clip-rule="evenodd"/><path fill="#1364d8" d="M12.67 12.335a.755.755 0 0 0-.34-1.006a.746.746 0 0 0-.975.284q.162-.323.316-.639c.58-1.18 1.117-2.27 1.776-3.074c.41-.501.89-.923 1.49-1.215S16.217 6.25 17 6.25a5.75 5.75 0 1 1-3.45 10.35a.75.75 0 0 1 .9-1.2A4.25 4.25 0 1 0 17 7.75c-.596 0-1.045.107-1.406.284c-.363.176-.68.442-.987.816c-.54.66-.983 1.558-1.567 2.741q-.174.355-.369.744z" opacity=".5"/></svg>
+<span>EdVyro project pack</span></header>
+<article>
+<div class="eyebrow">DevOps &middot; Task 2</div>
+<h1>Continuous Integration Pipeline</h1>
+<p>Add a GitHub Actions pipeline that checks and tests your code automatically on every push and pull request.</p>
+<div class="chips"><span>Beginner-friendly</span><span>3–4 hours</span><span>32 files</span><span>Pack 2026.12</span></div>
+<h2>The brief</h2>
+<div class="brief"><p>Make GitHub check every change automatically. You add <strong>Canteen Queue</strong>, the token queue app for Banyan Court Canteen, to your Task 1 repository with its 30 tests and a starter workflow. The first run fails on purpose: two small functions are left for you to write. You make it pass, make the check required so a red run blocks the merge, then add dependency caching and a coverage report.</p><p>Everything runs on GitHub's free runners. <code>tools/check-workflow.mjs</code> reads your workflow and lists what is missing, <code>tools/coverage-summary.mjs</code> puts the coverage table on the run's summary page, and the guides explain each line, the usual errors, and how to measure the cache honestly. The tests are in JavaScript; the pack also shows the same pipeline for a Python project.</p><p>This workflow needs no secrets at all. Keep it that way: never paste a token into a workflow file, a log or a screenshot, and keep the workflow's permission to read only.</p></div>
+<h2>What is in this pack</h2>
+<table><tr><td><code>repo-files/src/server.mjs</code></td><td>Starts the app: checks settings, opens the store, listens, stops cleanly on SIGTERM.</td></tr><tr><td><code>repo-files/src/app.mjs</code></td><td>The routes: page, tokens, queue, staff call, /healthz, /readyz and /metrics.</td></tr><tr><td><code>repo-files/src/queue.mjs</code></td><td>The queue rules. You write formatToken (TODO 1) and estimateWait (TODO 2).</td></tr><tr><td><code>repo-files/src/config.mjs</code></td><td>Settings 
+from environment variables, checked before the app starts.</td></tr><tr><td><code>repo-files/src/log.mjs</code></td><td>One JSON log line per event, with secrets hidden.</td></tr><tr><td><code>repo-files/src/metrics.mjs</code></td><td>Request and token counters for /metrics (Prometheus text format).</td></tr><tr><td><code>repo-files/src/store-memory.mjs</code></td><td>Keeps tokens in memory: tests and quick local runs.</td></tr><tr><td><code>repo-files/public/index.html</code></td><td>The 
+page.</td></tr><tr><td><code>repo-files/public/app.js</code></td><td>The page script: queue board, your token, staff call.</td></tr><tr><td><code>repo-files/public/styles.css</code></td><td>The page styles.</td></tr><tr><td><code>repo-files/test/queue.test.mjs</code></td><td>Tests for the queue rules and the memory store.</td></tr><tr><td><code>repo-files/test/app.test.mjs</code></td><td>Tests for the routes, settings, metrics and 
+logs.</td></tr><tr><td><code>repo-files/eslint.config.js</code></td><td>ESLint settings: the recommended rules plus three more.</td></tr><tr><td><code>repo-files/.gitignore</code></td><td>Keeps node_modules, coverage output, .env and editor files out of git.</td></tr><tr><td><code>repo-files/package.json</code></td><td>npm start, npm test, npm run lint, npm run coverage; ESLint as the only dev dependency.</td></tr><tr><td><code>repo-files/.github/workflows/ci.yml</code></td><td>The starter 
+workflow: lint and test on every push and pull request. Step 4 adds two TODOs.</td></tr><tr><td><code>repo-files/tools/coverage-summary.mjs</code></td><td>Turns lcov.info into a table, adds it to the run summary page, fails below a minimum.</td></tr><tr><td><code>repo-files/tools/check-workflow.mjs</code></td><td>Reads your workflow files and lists what Task 2 still needs.</td></tr><tr><td><code>guides/ci-basics.md</code></td><td>CI in plain words, the vocabulary, and the starter workflow line 
+by line.</td></tr><tr><td><code>guides/add-the-app-and-workflow.md</code></td><td>Run the app, push it, see the first run fail, write the TODOs, see it pass.</td></tr><tr><td><code>guides/read-a-failed-run.md</code></td><td>Reading a failed run, eight set-up errors and their fixes, keeping the evidence.</td></tr><tr><td><code>guides/required-checks.md</code></td><td>Make &quot;Lint and test&quot; required in the ruleset and prove it blocks a 
+merge.</td></tr><tr><td><code>guides/caching.md</code></td><td>Add cache: npm, how the key works, and measuring the saving honestly.</td></tr><tr><td><code>guides/coverage.md</code></td><td>Coverage in the workflow, on the summary page and as an artifact, and how to read it.</td></tr><tr><td><code>guides/eslint.md</code></td><td>The ESLint settings line by line, --fix, and a lint failure in CI on purpose.</td></tr><tr><td><code>diagrams/ci-pipeline.svg</code></td><td>One run from push to the 
+required check, with the cache and the summary page.</td></tr><tr><td><code>ci-record.xlsx</code></td><td>Runs, cache timings, coverage, the required check, lint, questions and a summary.</td></tr><tr><td><code>templates/ci-write-up.md</code></td><td>The README section: badge, what runs, evidence links and numbers.</td></tr><tr><td><code>examples/python-ci.yml</code></td><td>The same ideas for a Python project (example 
+only).</td></tr><tr><td><code>examples/example-ci-write-up.md</code></td><td>A finished CI section for that Python project.</td></tr><tr><td><code>how-to-submit.md</code></td><td>The one link you submit and what the reviewer looks for.</td></tr><tr><td><code>checklist.md</code></td><td>Tick these off before you submit.</td></tr></table>
+<h2>Start here: your first hour</h2>
+<ol><li>Read <code>guides/ci-basics.md</code>.</li><li>Follow <code>guides/add-the-app-and-workflow.md</code>: copy <code>repo-files/</code> into your repository, run the tests, push, and record the red run.</li><li>Write TODO 1 and 2 in <code>src/queue.mjs</code> until all 30 tests pass; record the green run.</li><li>Make the check required (<code>guides/required-checks.md</code>) and prove it blocks a merge.</li><li>Add the cache and coverage (<code>guides/caching.md</code>, <code>guides/coverage.md</code>), fill in <code>ci-record.xlsx</code>, and run <code>tools/check-workflow.mjs</code>.</li></ol>
+<h2>Passing checklist</h2>
+<p>The reviewer checks each of these. Tick them off before you submit.</p>
+<ul class="checklist"><li>Add a small app with at least five tests, in any language, to the repository.</li><li>Write a GitHub Actions workflow that installs dependencies, runs a linter and runs the tests.</li><li>Show one failing run and one passing run, and make the check required before merging.</li><li>Put your work and a short explanation in one public or view-only link.</li></ul>
+<h2>What strong work looks like</h2>
+<ul><li>A red run and a green run you can explain.</li><li>A required check that has been seen to block a merge.</li><li>Exact installs, read-only permissions and a time limit.</li><li>Cache numbers measured, not guessed, and explained.</li><li>Coverage read honestly, including what it leaves out.</li></ul>
+<h2>Common mistakes</h2>
+<ul><li>Forgetting to commit package-lock.json, so npm ci and the cache both fail.</li><li>Deleting or skipping failing tests to get a green tick.</li><li>continue-on-error or "|| true" on the test step, which turns every run green.</li><li>Making the check required before it has ever run, then not finding it in the list.</li><li>Claiming a big cache saving without measuring it.</li></ul>
+<h2>Free tools that work for this task</h2><p>Node.js 26 (22 or newer works), Git and your Task 1 repository, A GitHub account (Actions is free for public repositories), A text editor (VS Code shows YAML mistakes as you type).</p>
+<h2>What to submit</h2>
+<div class="submit"><p><strong>Deliverable:</strong> GitHub repository with the workflow file and visible Actions runs.</p><p>Submit one public or view-only link. Put supporting files in the same repository, folder, or project page so one link is enough.</p>
+<p>Videos go on Google Drive shared as &ldquo;Anyone with the link&rdquo;. YouTube links are not accepted.</p></div>
+<footer><p>Every person, company, product and number in this pack is fictional and made by EdVyro for practice.
+You may use these files in your submission and your portfolio. Online guide for this task:
+<a href="https://edvyro.in/datasets/task-kits/devops-task-2.html">https://edvyro.in/datasets/task-kits/devops-task-2.html</a></p><p>Track icon: Solar Icons by 480 Design, CC BY 4.0.</p></footer>
+</article></main></body></html>
